@@ -10,6 +10,17 @@
 }
 
 /* ===== BASE ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* ✅ evita overflow por padding/border */
+}
+
+html, body {
+  max-width: 100%;        /* ✅ evita que la página se desborde */
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   font-family: 'Poppins', sans-serif;
@@ -136,13 +147,11 @@ nav a {
   margin-top: var(--space-lg);
 }
 .benefit {
-  /* border-left: 4px solid #fff; */
   padding-left: var(--space-sm);
   border-left: none;
 }
-
 .benefit:not(:first-child) {
-  border-left: 4px solid #fff; /* solo los que siguen */
+  border-left: 4px solid #fff;
 }
 
 /* ===== SERVICIOS ===== */
@@ -231,9 +240,12 @@ nav a {
   margin-top: var(--space-lg);
 }
 .galeria img {
-  width: 100%; height: auto;
+  width: 100%; 
+  height: auto;
   border-radius: 8px;
   object-fit: cover;
+  display: block;       /* ✅ asegura no overflow */
+  max-width: 100%;      /* ✅ asegura ajuste al contenedor */
 }
 .btn-vermas {
   display: inline-block;
@@ -339,7 +351,7 @@ nav a {
 
 /* ===== BOTÓN HAMBURGUESA BASE ===== */
 .hamburger {
-  display: none; /* se activa en mobile */
+  display: none;
   width: 40px;
   height: 40px;
   padding: 8px;
@@ -380,7 +392,7 @@ nav a {
   .hamburger { display: flex; }
   nav {
     position: absolute;
-    top: 60px;          /* altura del header aprox */
+    top: 60px;
     left: 0;
     width: 100%;
     background: #fff;
@@ -406,53 +418,31 @@ nav a {
   .hero-text h1 { font-size: 1.8rem; }
   .hero-text p { font-size: 1rem; line-height: 1.4; }
   .hero-btn { padding: var(--space-xs) var(--space-md); font-size: 0.9rem; }
+
+  /* ✅ padding lateral reducido para evitar overflow */
   .about, .news, .testimonios, .guia,
   .portafolio, .asesoria, .faq, .site-footer {
     padding: var(--space-lg) var(--space-sm);
   }
+
   .benefits { flex-direction: column; gap: var(--space-md); }
   .benefit { border-left: none !important; border-top: 2px solid #fff; padding-top: var(--space-sm); }
   .benefit:first-child { border-top: none; }
   .cards { flex-direction: column; gap: var(--space-md); align-items: center; }
   .card { width: 100%; max-width: 300px; }
-  .testimonial-cards { flex-direction: column; gap: var(--space-md); }
-  .testimonial-card { width: 100%; padding: var(--space-lg); }
-  .guia-form, .asesoria-form { width: 100%; padding: var(--space-sm); }
+  .testimonial-cards { flex-direction: column; gap: var(--space-md); width: 100%; }
+  .testimonial-card { width: 100%; max-width: 100%; box-sizing: border-box; padding: var(--space-md); }
+  .guia-form, .asesoria-form { width: 100%; max-width: 100%; box-sizing: border-box; padding: var(--space-sm); }
+  .guia-form input, .guia-form button,
+  .asesoria-form input, .asesoria-form select, .asesoria-form button {
+    width: 100%;
+    box-sizing: border-box;
+  }
   .galeria { grid-template-columns: 1fr; gap: var(--space-sm); }
   .btn-vermas { padding: var(--space-xs) var(--space-md); }
   .footer-content { flex-direction: column; text-align: center; gap: var(--space-md); }
   .footer-btn { padding: var(--space-xs) var(--space-md); font-size: 0.9rem; }
   .social-icons { justify-content: center; }
-
-  /* Testimonios */
-  .testimonial-cards {
-    flex-direction: column;
-    gap: var(--space-md);
-    width: 100%;
-  }
-  .testimonial-card {
-    width: 100%;
-    max-width: 100%;          /* evitar overflow */
-    box-sizing: border-box;   /* padding incluido en el ancho */
-    padding: var(--space-md); /* un poco menos de padding en mobile */
-  }
-
-  /* Formularios */
-  .guia-form,
-  .asesoria-form {
-    width: 100%;
-    max-width: 100%;          /* evitar overflow */
-    box-sizing: border-box;
-    padding: var(--space-sm);
-  }
-  .guia-form input,
-  .guia-form button,
-  .asesoria-form input,
-  .asesoria-form select,
-  .asesoria-form button {
-    width: 100%;              /* inputs y botones ocupan todo el ancho */
-    box-sizing: border-box;
-  }
 }
 
 /* ===== MEDIA QUERIES PARA TABLET/DESKTOP ===== */
